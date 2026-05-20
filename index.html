@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crafted Web Solutions | Premium Digital Agency</title>
+    
+    <!-- Google Fonts: Inter (Body) & Sora (Headings for that premium tech feel) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FC4WZX5PN9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-FC4WZX5PN9');
+    </script>
+
+    <style>
+        /* ==========================================================================
+           🎨 DESIGN SYSTEM: COLORS & VARIABLES
+           ========================================================================== */
+        :root {
+            /* Primary Brand Colors */
+            --cws-navy: #0B1F3A;         /* Deep, trustworthy navy for headings/dark sections */
+            --cws-navy-dark: #061121;    /* Even darker navy for extreme contrast */
+            --cws-blue: #2563EB;         /* Vibrant brand blue */
+            --cws-cyan: #06B6D4;         /* Bright cyan for accents and gradients */
+            
+            /* Gradients */
+            --cws-gradient-primary: linear-gradient(135deg, var(--cws-blue) 0%, var(--cws-cyan) 100%);
+            --cws-gradient-hover: linear-gradient(135deg, var(--cws-cyan) 0%, var(--cws-blue) 100%);
+            
+            /* Neutrals & Backgrounds */
+            --cws-bg-main: #FFFFFF;
+            --cws-bg-light: #F8FAFC;     /* Very light slate for alternating sections */
+            --cws-border-color: #E2E8F0;
+            
+            /* Text Colors */
+            --cws-text-main: #334155;    /* Slate 700 - Highly readable body text */
+            --cws-text-muted: #64748B;   /* Slate 500 - Secondary text */
+            --cws-text-heading: var(--cws-navy);
+            
+            /* UI Elements */
+            --cws-radius-sm: 6px;
+            --cws-radius-md: 10px;       /* Standard SaaS-like rounded corner */
+            --cws-radius-lg: 16px;
+            --cws-shadow-sm: 0 2px 4px rgba(11, 31, 58, 0.05);
+            --cws-shadow-md: 0 10px 25px -5px rgba(11, 31, 58, 0.1);
+            --cws-shadow-lg: 0 20px 40px -10px rgba(37, 99, 235, 0.15);
+            --cws-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================================================
+           🔤 DESIGN SYSTEM: TYPOGRAPHY
+           ========================================================================== */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--cws-text-main);
+            background-color: var(--cws-bg-main);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Sora', sans-serif;
+            color: var(--cws-text-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .text-muted-custom { color: var(--cws-text-muted) !important; }
+
+        /* Typography Scale Utilities */
+        .display-hero { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em; }
+        .heading-section { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+        
+        .text-gradient {
+            background: var(--cws-gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==========================================================================
+           📐 DESIGN SYSTEM: SPACING & LAYOUT
+           ========================================================================== */
+        .section-padding { padding: 100px 0; }
+        .section-padding-sm { padding: 60px 0; }
+        .bg-light-alt { background-color: var(--cws-bg-light); }
+        .bg-navy { background-color: var(--cws-navy); color: white; }
+        
+        /* ==========================================================================
+           🧱 UI COMPONENTS
+           ========================================================================== */
+           
+        /* --- Buttons --- */
+        .btn-cws {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: var(--cws-radius-md);
+            transition: var(--cws-transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-cws-primary {
+            background: var(--cws-gradient-primary);
+            color: white;
+            box-shadow: var(--cws-shadow-sm);
+        }
+        
+        .btn-cws-primary:hover {
+            background: var(--cws-gradient-hover);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--cws-shadow-md);
+        }
+
+        .btn-cws-outline {
+            background: transparent;
+            color: var(--cws-navy);
+            border: 1.5px solid var(--cws-border-color);
+        }
+        
+        .btn-cws-outline:hover {
+            background: var(--cws-bg-light);
+            border-color: var(--cws-blue);
+            color: var(--cws-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-cws-outline-light {
+            background: transparent;
+            color: white;
+            border: 1.5px solid rgba(255,255,255,0.2);
+        }
+        
+        .btn-cws-outline-light:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+            color: white;
+        }
+
+        /* --- Navbar --- */
+        .navbar-cws {
+            padding: 10px 0;
+            transition: var(--cws-transition);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+        }
+        
+        .navbar-cws.scrolled {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--cws-border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .navbar-brand-cws {
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--cws-navy) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link-cws {
+            color: var(--cws-text-main) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px !important;
+            transition: var(--cws-transition);
+            border-radius: var(--cws-radius-sm);
+        }
+        
+        .nav-link-cws:hover {
+            color: var(--cws-blue) !important;
+            background: var(--cws-bg-light);
+        }
+
+        /* --- Cards --- */
+        .card-cws {
+            background: white;
+            border: 1px solid var(--cws-border-color);
+            border-radius: var(--cws-radius-lg);
+            padding: 40px 30px;
+            transition: var(--cws-transition);
+            height: 100%;
+        }
+        
+        .card-cws:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--cws-shadow-lg);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--cws-radius-md);
+            background: var(--cws-bg-light);
+            color: var(--cws-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            transition: var(--cws-transition);
+        }
+        
+        .card-cws:hover .icon-box {
+            background: var(--cws-blue);
+            color: white;
+        }
+
+        /* --- Forms --- */
+        .form-control-cws {
+            background-color: var(--cws-bg-light);
+            border: 1px solid var(--cws-border-color);
+            border-radius: var(--cws-radius-md);
+            padding: 14px 20px;
+            font-size: 1rem;
+            color: var(--cws-text-main);
+            transition: var(--cws-transition);
+        }
+        
+        .form-control-cws:focus {
+            background-color: white;
+            border-color: var(--cws-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        /* ==========================================================================
+           🧩 SPECIFIC SECTIONS
+           ========================================================================== */
+           
+        /* Hero Section */
+        .hero-section {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.05) 0%, transparent 50%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: white;
+            border: 1px solid var(--cws-border-color);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--cws-navy);
+            margin-bottom: 24px;
+            box-shadow: var(--cws-shadow-sm);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--cws-radius-lg);
+            padding: 8px;
+            background: white;
+            border: 1px solid var(--cws-border-color);
+            box-shadow: var(--cws-shadow-lg);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: var(--cws-transition);
+        }
+        
+        .hero-image-wrapper:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        .hero-image-wrapper img {
+            border-radius: var(--cws-radius-md);
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Trust Banner */
+        .trust-banner {
+            border-top: 1px solid var(--cws-border-color);
+            border-bottom: 1px solid var(--cws-border-color);
+            padding: 40px 0;
+            background: white;
+        }
+        
+        .trust-logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            opacity: 0.5;
+            filter: grayscale(100%);
+            transition: var(--cws-transition);
+        }
+        
+        .trust-logos:hover { opacity: 0.8; }
+        .trust-logos img { max-height: 30px; }
+
+        /* Dark Section (Why Us) */
+        .bg-navy h2, .bg-navy h3 { color: white; }
+        .feature-list { list-style: none; padding: 0; }
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .feature-check {
+            flex-shrink: 0;
+            width: 28px; height: 28px;
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--cws-cyan);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-top: 2px;
+        }
+
+        /* ==========================================================================
+           🎨 PORTFOLIO / WORK SECTION (NEW)
+           ========================================================================== */
+        .portfolio-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--cws-radius-lg);
+            cursor: pointer;
+            border: 1px solid var(--cws-border-color);
+            background: var(--cws-bg-light);
+            box-shadow: var(--cws-shadow-sm);
+            transition: var(--cws-transition);
+        }
+
+        .portfolio-img-wrapper {
+            aspect-ratio: 4/4;
+            overflow: hidden;
+            background: #E2E8F0;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 31, 58, 0.9) 0%, rgba(11, 31, 58, 0.4) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--cws-shadow-lg);
+            border-color: var(--cws-blue);
+        }
+
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-category {
+            color: var(--cws-cyan);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            transform: translateY(15px);
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-title {
+            color: white;
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0;
+            transform: translateY(15px);
+            transition: transform 0.4s ease 0.05s;
+        }
+        
+        .portfolio-view-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 50px;
+            height: 50px;
+            background: white;
+            color: var(--cws-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .portfolio-card:hover .portfolio-category,
+        .portfolio-card:hover .portfolio-title {
+            transform: translateY(0);
+        }
+        
+        .portfolio-card:hover .portfolio-view-btn {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Modal specific styling to override bootstrap defaults slightly */
+        .modal-portfolio-img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--cws-radius-lg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Testimonials */
+        .testimonial-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .stars { color: #F59E0B; margin-bottom: 16px; }
+
+        /* CTA Section */
+        .cta-box {
+            background: var(--cws-gradient-primary);
+            border-radius: var(--cws-radius-lg);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            box-shadow: var(--cws-shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        .footer-cws {
+            background: var(--cws-navy-dark);
+            color: rgba(255,255,255,0.7);
+            padding: 80px 0 30px;
+        }
+        
+        .footer-cws h5 { color: white; margin-bottom: 24px; font-size: 1.1rem;}
+        
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--cws-transition);
+        }
+        .footer-links a:hover { color: var(--cws-cyan); }
+        
+        .social-link {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 36px; height: 36px;
+            background: rgba(255,255,255,0.05);
+            border-radius: var(--cws-radius-sm);
+            color: white;
+            transition: var(--cws-transition);
+        }
+        .social-link:hover { background: var(--cws-blue); transform: translateY(-2px); }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .display-hero { font-size: 2.5rem; }
+            .hero-section { text-align: center; padding-top: 100px; }
+            .hero-image-wrapper { margin-top: 40px; transform: none; }
+            .hero-badge { margin: 0 auto 24px auto; }
+            .navbar-collapse {
+                background: white;
+                padding: 20px;
+                border-radius: var(--cws-radius-md);
+                box-shadow: var(--cws-shadow-lg);
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-cws" id="navbar">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-cws" href="#">
+                <!-- Minimal Tech Logo Symbol -->
+                <img src="logo.jpg" alt="Crafted Web Solutions" onerror="this.src='https://placehold.co/200x50/ffffff/0B1F3A?text=Crafted+Web'" style="width: 200px;">
+            </a>
+            
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i data-lucide="menu"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+                    <li class="nav-item"><a class="nav-link nav-link-cws" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cws" href="#why-us">Why Us</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cws" href="#work">Work</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cws" href="#testimonials">Testimonials</a></li>
+                </ul>
+                <div class="d-flex gap-3 mt-3 mt-lg-0">
+                    <a href="https://wa.me/918617605781?text=I%20need%20a%20website" 
+                    class="btn-cws btn-cws-primary w-100 w-lg-auto" 
+                    target="_blank">
+                    Start Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Text Content -->
+                <div class="col-lg-6 pe-lg-5">
+                    <div class="hero-badge">
+                        <span style="color: var(--cws-cyan);"><i data-lucide="zap" width="16" height="16"></i></span>
+                        Premium Web Design Agency
+                    </div>
+                    <h1 class="display-hero mb-4">
+                        We engineer websites that <span class="text-gradient">drive revenue.</span>
+                    </h1>
+                    <p class="fs-5 text-muted-custom mb-5">
+                        We build modern, blazing-fast, and high-converting web experiences for B2B tech companies, SaaS brands, and ambitious enterprises.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3">
+                        <a href="#contact" class="btn-cws btn-cws-primary">
+                            Get a Free Proposal <i data-lucide="arrow-right" width="18" height="18"></i>
+                        </a>
+                        <a href="https://wa.me/918617605781?text=Hi%2C%20I%20need%20a%20website%20for%20my%20business" class="btn-cws btn-cws-outline">
+                            Connect On Whatsapp Now
+                        </a>
+                    </div>
+                    
+                    <div class="d-flex align-items-center gap-3 mt-5 text-muted-custom small fw-medium">
+                        <div class="d-flex">
+                            <!-- Overlapping avatars -->
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=40&h=40" class="rounded-circle border border-2 border-white" style="margin-right: -10px; z-index: 3;" alt="User">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=40&h=40" class="rounded-circle border border-2 border-white" style="margin-right: -10px; z-index: 2;" alt="User">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=40&h=40" class="rounded-circle border border-2 border-white" style="z-index: 1;" alt="User">
+                        </div>
+                        Trusted by 100+ growing brands
+                    </div>
+                </div>
+                
+                <!-- Graphic Content -->
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="hero-image-wrapper">
+                        <!-- High-end dashboard / abstract tech representation -->
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Dashboard Interface" class="img-fluid">
+                        
+                        <!-- Floating UI Element -->
+                        <div class="position-absolute bg-white rounded-3 shadow-sm p-3 d-flex align-items-center gap-3" style="bottom: -20px; left: -30px; border: 1px solid var(--cws-border-color);">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i data-lucide="trending-up" width="20" height="20"></i>
+                            </div>
+                            <div>
+                                <div class="small text-muted-custom fw-semibold">Conversion Rate</div>
+                                <div class="fw-bold text-dark fs-5">+124%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         TRUST LOGOS BANNER
+         ========================================== -->
+    <div class="trust-banner">
+        <div class="container">
+            <p class="text-center small fw-bold text-muted-custom text-uppercase tracking-wider mb-4">Trusted by innovative companies worldwide</p>
+            <div class="trust-logos">
+                <!-- Using generic text/icons to represent company logos for the demo -->
+                <span class="fs-5 fw-bold font-heading"><i data-lucide="box" class="me-2"></i>Acme Corp</span>
+                <span class="fs-5 fw-bold font-heading"><i data-lucide="triangle" class="me-2"></i>Vertex</span>
+                <span class="fs-5 fw-bold font-heading"><i data-lucide="circle" class="me-2"></i>GlobalTech</span>
+                <span class="fs-5 fw-bold font-heading"><i data-lucide="hexagon" class="me-2"></i>Nexus</span>
+                <span class="fs-5 fw-bold font-heading"><i data-lucide="cloud" class="me-2"></i>CloudSync</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SERVICES SECTION
+         ========================================== -->
+    <section id="services" class="section-padding bg-light-alt">
+        <div class="container">
+            <div class="row mb-5 justify-content-center text-center">
+                <div class="col-lg-7">
+                    <h2 class="heading-section mb-3">Comprehensive Digital Solutions</h2>
+                    <p class="text-muted-custom fs-5">We provide everything you need to establish a dominant online presence, from strategy to deployment.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Service 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-cws">
+                        <div class="icon-box"><i data-lucide="layout-template" width="28" height="28"></i></div>
+                        <h4 class="mb-3 fs-5">Premium Web Design</h4>
+                        <p class="text-muted-custom mb-0">Custom, mobile-first designs engineered to build trust and reflect your brand's unique identity.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-cws">
+                        <div class="icon-box"><i data-lucide="code-2" width="28" height="28"></i></div>
+                        <h4 class="mb-3 fs-5">Web Development</h4>
+                        <p class="text-muted-custom mb-0">Clean, scalable, and secure code architecture using modern frameworks tailored for performance.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-cws">
+                        <div class="icon-box"><i data-lucide="line-chart" width="28" height="28"></i></div>
+                        <h4 class="mb-3 fs-5">SEO & Conversion</h4>
+                        <p class="text-muted-custom mb-0">Data-driven optimization to ensure your site ranks higher on Google and converts visitors into leads.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         WHY CHOOSE US (DARK SECTION)
+         ========================================== -->
+    <section id="why-us" class="section-padding bg-navy">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 pe-lg-5">
+                    <h2 class="heading-section mb-4">Why ambitious brands partner with us.</h2>
+                    <p class="text-white-50 fs-5 mb-5">We don't just deliver files and disappear. We act as your technical partner, focused entirely on business outcomes.</p>
+                    
+                    <ul class="feature-list">
+                        <li>
+                            <div class="feature-check"><i data-lucide="check" width="16" height="16"></i></div>
+                            <div>
+                                <h5 class="text-white mb-1 fs-6">Blazing Fast Performance</h5>
+                                <p class="text-white-50 small mb-0">Sub-second load times that keep users engaged and please search engine algorithms.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-check"><i data-lucide="check" width="16" height="16"></i></div>
+                            <div>
+                                <h5 class="text-white mb-1 fs-6">Conversion-First Architecture</h5>
+                                <p class="text-white-50 small mb-0">Every button, layout, and copy choice is designed to guide users toward taking action.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-check"><i data-lucide="check" width="16" height="16"></i></div>
+                            <div>
+                                <h5 class="text-white mb-1 fs-6">Transparent Communication</h5>
+                                <p class="text-white-50 small mb-0">Direct access to your dedicated project manager via Slack, Email, or WhatsApp.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Team collaborating" class="img-fluid" style="border-radius: var(--cws-radius-lg); border: 1px solid rgba(255,255,255,0.1);">
+                        <!-- Decorative element -->
+                        <div class="position-absolute" style="top: -20px; right: -20px; z-index: -1; width: 100%; height: 100%; border: 2px solid var(--cws-blue); border-radius: var(--cws-radius-lg);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PORTFOLIO / WORK SECTION (NEW)
+         ========================================== -->
+    <section id="work" class="section-padding bg-main">
+        <div class="container">
+            <div class="row mb-5 text-center justify-content-center">
+                <div class="col-lg-7">
+                    <span class="text-uppercase fw-bold small" style="color: var(--cws-blue); letter-spacing: 1.5px;">Our Portfolio</span>
+                    <h2 class="heading-section mt-2 mb-3">Designed for Growth</h2>
+                    <p class="text-muted-custom fs-5">Browse our recent Figma prototypes and live projects. Click any design to view the high-resolution master file.</p>
+                </div>
+            </div>
+            
+            <!-- 8 Item Grid -->
+            <div class="row g-4">
+                
+                <!-- Portfolio Item 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <!-- 
+                         INSTRUCTIONS TO UPLOAD: 
+                         Change data-img-src="" to your large Figma JPG path.
+                         Change the <img> src="" inside to your thumbnail path.
+                    -->
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal" 
+                         data-img-src="https://res.cloudinary.com/dhvemjrdx/image/upload/f_auto,q_auto/1_z4u0kz" 
+                         data-title="Fintech Analytics Dashboard">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://res.cloudinary.com/dhvemjrdx/image/upload/f_auto,q_auto/1_z4u0kz" alt="Fintech Dashboard" class="portfolio-img">
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-view-btn"><i data-lucide="zoom-in" width="20" height="20"></i></div>
+                            <span class="portfolio-category">Law Firm</span>
+                            <h4 class="portfolio-title">You Are Low</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal" 
+                         data-img-src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306730/7_mnerct.png" 
+                         data-title="E-Commerce Storefront">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306730/7_mnerct.png" alt="E-Commerce Web Design" class="portfolio-img">
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-view-btn"><i data-lucide="zoom-in" width="20" height="20"></i></div>
+                            <span class="portfolio-category">NGO</span>
+                            <h4 class="portfolio-title">Curls Coils</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal" 
+                         data-img-src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306730/2_tsfbfx.png" 
+                         data-title="Corporate Agency Website">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306730/2_tsfbfx.png" alt="Corporate Agency" class="portfolio-img">
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-view-btn"><i data-lucide="zoom-in" width="20" height="20"></i></div>
+                            <span class="portfolio-category">Finance</span>
+                            <h4 class="portfolio-title">Prime Frontier</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal" 
+                         data-img-src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306732/4_m3cp7k.png" 
+                         data-title="Real Estate Portal">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306732/4_m3cp7k.png" alt="Real Estate Portal" class="portfolio-img">
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-view-btn"><i data-lucide="zoom-in" width="20" height="20"></i></div>
+                            <span class="portfolio-category">Education</span>
+                            <h4 class="portfolio-title">Mountain Regional</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal" 
+                         data-img-src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306741/3_y59gxq.png" 
+                         data-title="Creative Portfolio">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306741/3_y59gxq.png" alt="Creative Portfolio" class="portfolio-img">
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-view-btn"><i data-lucide="zoom-in" width="20" height="20"></i></div>
+                            <span class="portfolio-category">NGO</span>
+                            <h4 class="portfolio-title">Peninsula Behavioral</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal" 
+                         data-img-src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306742/5_mjxqvt.png">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306742/5_mjxqvt.png" alt="Healthcare Website" class="portfolio-img">
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-view-btn"><i data-lucide="zoom-in" width="20" height="20"></i></div>
+                            <span class="portfolio-category">Social</span>
+                            <h4 class="portfolio-title">Followers Net</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 7 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal" 
+                         data-img-src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306743/8_ogfsqp.png" 
+                         data-title="Healthcare UI Redesign">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306743/8_ogfsqp.png" alt="Healthcare Website" class="portfolio-img">
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-view-btn"><i data-lucide="zoom-in" width="20" height="20"></i></div>
+                            <span class="portfolio-category">Food</span>
+                            <h4 class="portfolio-title">Chef's Pride</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 8 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal" 
+                         data-img-src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306736/6_yqzhlt.png" 
+                         data-title="B2B Lead Generation Landing Page">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://res.cloudinary.com/dhvemjrdx/image/upload/q_auto/f_auto/v1779306736/6_yqzhlt.png" alt="B2B Website" class="portfolio-img">
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-view-btn"><i data-lucide="zoom-in" width="20" height="20"></i></div>
+                            <span class="portfolio-category">Finance</span>
+                            <h4 class="portfolio-title">Farmer's Insurance</h4>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="https://wa.me/918617605781?text=Hi%2C%20I%20loved%20your%20portfolio.%20I%20have%20a%20project%20in%20mind!" class="btn-cws btn-cws-outline" target="_blank">
+                    Discuss Your Design Idea <i data-lucide="message-circle" width="18" height="18"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Lightbox Modal -->
+    <div class="modal fade" id="portfolioModal" tabindex="-1" aria-labelledby="portfolioModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-header border-0 pb-2">
+                    <button type="button" class="btn-close btn-close-white ms-auto shadow-none bg-white opacity-75 rounded-circle p-2" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pt-0 px-0 px-md-3">
+                    <!-- The SRC of this image gets updated via JS when a card is clicked -->
+                    <img src="" id="portfolioModalImg" class="modal-portfolio-img" alt="Project Preview">
+                    <h4 id="portfolioModalTitle" class="text-white mt-4 font-heading fw-bold"></h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TESTIMONIALS SECTION
+         ========================================== -->
+    <section id="testimonials" class="section-padding bg-light-alt">
+        <div class="container">
+            <div class="row mb-5 text-center justify-content-center">
+                <div class="col-lg-6">
+                    <h2 class="heading-section mb-3">Client Success Stories</h2>
+                    <p class="text-muted-custom fs-5">Don't just take our word for it. Here is what industry leaders have to say about our work.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Testimonial 1 -->
+                <div class="col-md-6">
+                    <div class="card-cws d-flex flex-column border-0 shadow-sm">
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                        </div>
+                        <p class="fs-5 text-dark mb-4 flex-grow-1">"Crafted Web Solutions completely transformed our online presence. Our lead generation increased by 200% within the first three months of launching the new site."</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="https://images.unsplash.com/flagged/photo-1571367034861-e6729ad9c2d5?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="David M." class="testimonial-avatar">
+                            <div>
+                                <h6 class="mb-0">Deepak Singh</h6>
+                                 <span class="text-muted-custom small">CEO, MOF Gyms</span> 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="col-md-6">
+                    <div class="card-cws d-flex flex-column border-0 shadow-sm">
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                            <i data-lucide="star" fill="currentColor" width="20" height="20"></i>
+                        </div>
+                        <p class="fs-5 text-dark mb-4 flex-grow-1">"Professional, technically brilliant, and highly responsive. The design is clean, minimal, and exactly what our B2B consulting firm needed to stand out."</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1552642986-ccb41e7059e7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sarah J." class="testimonial-avatar">
+                            <div>
+                                <h6 class="mb-0">Ravi Agarwal</h6>
+                                <span class="text-muted-custom small">Director, Nexus Group</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CTA / CONTACT SECTION
+         ========================================== -->
+    <section id="contact" class="section-padding-sm mb-5 mt-4">
+        <div class="container">
+            <div class="cta-box">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8" style="z-index: 1;">
+                        <h2 class="display-6 font-heading fw-bold text-white mb-4">Ready to upgrade your digital presence?</h2>
+                        <p class="fs-5 text-white-50 mb-5">Let's discuss how a premium website can help you acquire more customers and scale your business operations.</p>
+                        
+                        <form action="https://formsubmit.co/craftedwebsolution1@gmail.com" method="POST" class="bg-white p-4 p-md-5 rounded-4 shadow-lg text-start mx-auto" style="max-width: 600px;">
+    
+                        <h4 class="font-heading text-dark mb-4 text-center">Request a Free Audit</h4>
+
+                        <!-- Hidden settings -->
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_subject" value="New Lead from Crafted Web Solution">
+                        <input type="hidden" name="_template" value="table">
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-dark">Full Name</label>
+                            <input type="text" name="name" class="form-control form-control-cws" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-dark">Work Email</label>
+                            <input type="email" name="email" class="form-control form-control-cws" placeholder="john@company.com" required>
+                        </div>
+
+                        <!-- NEW PHONE FIELD -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-dark">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control form-control-cws" placeholder="9876543210" pattern="[0-9]{10}" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold text-dark">Website URL (Optional)</label>
+                            <input type="url" name="website" class="form-control form-control-cws" placeholder="https://">
+                        </div>
+
+                        <button type="submit" class="btn-cws btn-cws-primary w-100 py-3">
+                            Get Your Free Proposal
+                        </button>
+
+                        <div class="mt-4 text-center">
+                            <p class="small text-muted-custom mb-0">Or prefer to chat directly?</p>
+                            <a href="https://wa.me/918617605781?text=Hi%2C%20I%20need%20a%20website%20for%20my%20business" class="text-decoration-none fw-semibold" style="color: #25D366;">
+                                <i data-lucide="message-circle" width="16" height="16" class="me-1"></i> WhatsApp Us
+                            </a>
+                        </div>
+
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="footer-cws">
+        <div class="container">
+            <div class="row mb-5">
+                <!-- Brand Col -->
+                <div class="col-lg-4 mb-4 mb-lg-0 pe-lg-5">
+                    <p class="small mb-4 pe-md-5">We are a premium digital agency crafting high-performance websites and digital solutions for modern brands globally.</p>
+                </div>
+                
+                <!-- Links Col -->
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#work">Our Work</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services Col -->
+                <div class="col-lg-3 col-md-4 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#services">Web Design</a></li>
+                        <li><a href="#services">Web Development</a></li>
+                        <li><a href="#services">UI/UX Design</a></li>
+                        <li><a href="#services">SEO Optimization</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Col -->
+                <div class="col-lg-3 col-md-4">
+                    <h5>Get in Touch</h5>
+                    <ul class="footer-links">
+                        <li class="d-flex align-items-center gap-2 mb-3">
+                            <i data-lucide="mail" width="16" height="16" style="color: var(--cws-cyan);"></i>
+                            <span>craftedwebsolution1@gmail.com</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-2">
+                            <i data-lucide="map-pin" width="16" height="16" style="color: var(--cws-cyan);"></i>
+                            <span>India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-top border-secondary pt-4 mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p class="small mb-3 mb-md-0">&copy; 2026 Crafted Web Solutions. All rights reserved.</p>
+                <div class="d-flex gap-4 small">
+                    <a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.7);">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.7);">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        document.addEventListener("DOMContentLoaded", function() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Smooth Scroll Setup for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#' || targetId === '') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        e.preventDefault();
+                        
+                        // Collapse mobile menu if open
+                        const navbarCollapse = document.getElementById('mainNav');
+                        if(navbarCollapse && navbarCollapse.classList.contains('show')) {
+                            bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                        }
+                        
+                        // Scroll with offset for sticky header
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Portfolio Modal Image Injector Logic
+            const portfolioModal = document.getElementById('portfolioModal');
+            if (portfolioModal) {
+                portfolioModal.addEventListener('show.bs.modal', function (event) {
+                    // Button/Card that triggered the modal
+                    const triggerCard = event.relatedTarget;
+                    
+                    // Extract info from data-* attributes
+                    const imageSrc = triggerCard.getAttribute('data-img-src');
+                    const projectTitle = triggerCard.getAttribute('data-title');
+                    
+                    // Update the modal's content
+                    const modalImage = portfolioModal.querySelector('#portfolioModalImg');
+                    const modalTitle = portfolioModal.querySelector('#portfolioModalTitle');
+                    
+                    modalImage.src = imageSrc;
+                    modalTitle.textContent = projectTitle;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
